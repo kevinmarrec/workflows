@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Setup Bun
-        uses: kevinmarrec/workflows/setup-bun@642a45a8b27adc87b09882cf0932b1c2a2137a29 # main
+        uses: kevinmarrec/workflows/setup-bun@9a71565d757fe9f2b4db017a32882b113cbb06f2 # main
 
       - name: Lint
         run: bun run lint
@@ -42,7 +42,7 @@ jobs:
       contents: write
     steps:
       - name: Setup Bun
-        uses: kevinmarrec/workflows/setup-bun@642a45a8b27adc87b09882cf0932b1c2a2137a29 # main
+        uses: kevinmarrec/workflows/setup-bun@9a71565d757fe9f2b4db017a32882b113cbb06f2 # main
         with:
           persist-credentials: true
 
