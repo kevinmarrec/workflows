@@ -15,7 +15,7 @@ export interface Deps {
 
 export interface RunInput {
   apps: string
-  baseSha?: string | undefined
+  baseSha?: string
   maxDiffLines: number
 }
 
@@ -30,7 +30,7 @@ interface RunOutput {
 /** A chart source, its counterpart in the base tree, and what each tree made of it. */
 interface Render {
   source: ChartSource
-  baseSource?: ChartSource | undefined
+  baseSource?: ChartSource
   head: RenderResult
   base?: RenderResult
 }
