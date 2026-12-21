@@ -173,7 +173,7 @@ describe('chartSources', () => {
       destination: DESTINATION,
     })
 
-    expect(chartSources(manifest, FILE)[0].valueFiles).toEqual([])
+    expect(chartSources(manifest, FILE)[0]?.valueFiles).toEqual([])
   })
 
   it('skips an Application that declares no source at all', () => {

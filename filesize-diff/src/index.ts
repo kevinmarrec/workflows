@@ -120,12 +120,13 @@ export function formatTotalRow(
 export function generateTotalTable(
   totalRows: string[],
 ): string {
-  if (totalRows.length === 0) {
+  const [firstRow] = totalRows
+  if (firstRow === undefined) {
     return ''
   }
 
   // Determine table format from first row (check if it has 4 columns with cache or 2 without)
-  const hasCache = totalRows[0].split('|').length === 6 // 4 columns + 2 empty at start/end
+  const hasCache = firstRow.split('|').length === 6 // 4 columns + 2 empty at start/end
 
   const header = hasCache
     ? `| Directory | ${COLUMN_HEADERS.BASE} | ${COLUMN_HEADERS.HEAD} | ${COLUMN_HEADERS.DELTA} |\n| :--- | ---: | ---: | ---: |`

@@ -46,7 +46,7 @@ describe('renderChart', () => {
 
     await renderChart(TRAEFIK, '/tmp/head', exec)
 
-    expect(calls[0].args).toContain('--include-crds')
+    expect(calls[0]?.args).toContain('--include-crds')
   })
 
   it('resolves every value file against the tree being rendered', async () => {
@@ -58,7 +58,7 @@ describe('renderChart', () => {
 
     await renderChart(source, '/tmp/head', exec)
 
-    expect(calls[0].args.slice(-4)).toEqual([
+    expect(calls[0]?.args.slice(-4)).toEqual([
       '-f',
       '/tmp/head/.gitops/values/common.yaml',
       '-f',
@@ -71,7 +71,7 @@ describe('renderChart', () => {
 
     await renderChart({ ...TRAEFIK, valueFiles: [] }, '/tmp/head', exec)
 
-    expect(calls[0].args).not.toContain('-f')
+    expect(calls[0]?.args).not.toContain('-f')
   })
 
   it('returns the rendered manifests when helm succeeds', async () => {

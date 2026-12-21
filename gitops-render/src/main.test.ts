@@ -71,7 +71,7 @@ function scenario({ apps, baseApps, render, materializeBase, input }: Scenario =
 
   const deps: Deps = {
     listApps: async (_glob, root) => Object.keys(treeOf(root)),
-    readApp: async (root, file) => treeOf(root)[file],
+    readApp: async (root, file) => treeOf(root)[file]!,
     render: render ?? (async () => ({ ok: true, manifests: 'kind: Deployment\nmetadata:\n  name: x\n' })),
     materializeBase: materializeBase ?? (async () => '/tmp/base'),
     cleanupBase,
@@ -117,14 +117,14 @@ describe('main', () => {
 
     expect(output.failures).toEqual([])
     expect(output.hasChanges).toBe(true)
-    expect(output.results[0].outcome.status).toBe('changed')
+    expect(output.results[0]?.outcome.status).toBe('changed')
   })
 
   it('reports no changes when both trees render the same output', async () => {
     const output = await scenario().run()
 
     expect(output.hasChanges).toBe(false)
-    expect(output.results[0].outcome.status).toBe('unchanged')
+    expect(output.results[0]?.outcome.status).toBe('unchanged')
   })
 
   it('fails and annotates when a chart does not render', async () => {
@@ -192,7 +192,7 @@ describe('main', () => {
     const output = await run()
 
     expect(output.hasChanges).toBe(true)
-    expect(output.results[0].outcome.status).toBe('changed')
+    expect(output.results[0]?.outcome.status).toBe('changed')
   })
 
   it('shows the bump in the version label when the pin moved', async () => {
@@ -206,7 +206,7 @@ describe('main', () => {
       render: echoRender,
     })
 
-    expect((await run()).results[0].version).toBe('argo-cd 9.5.17 → 10.2.2')
+    expect((await run()).results[0]?.version).toBe('argo-cd 9.5.17 → 10.2.2')
   })
 
   it('has no baseline for a chart the base tree did not declare', async () => {
@@ -220,7 +220,7 @@ describe('main', () => {
     const output = await run()
 
     expect(output.failures).toEqual([])
-    expect(output.results[0].outcome).toEqual({ status: 'no-baseline', reason: 'missing' })
+    expect(output.results[0]?.outcome).toEqual({ status: 'no-baseline', reason: 'missing' })
   })
 
   it('ignores an Application the base tree declares and this one does not', async () => {
@@ -256,7 +256,7 @@ describe('main', () => {
 
     expect(output.failures).toEqual([])
     expect(output.annotations).toEqual([])
-    expect(output.results[0].outcome).toEqual({ status: 'no-baseline', reason: 'missing' })
+    expect(output.results[0]?.outcome).toEqual({ status: 'no-baseline', reason: 'missing' })
   })
 
   it('fails when the glob matches nothing renderable', async () => {
@@ -277,7 +277,7 @@ describe('main', () => {
     const output = await run()
 
     expect(output.failures).toEqual([])
-    expect(output.results[0].outcome).toEqual({ status: 'no-baseline', reason: 'missing' })
+    expect(output.results[0]?.outcome).toEqual({ status: 'no-baseline', reason: 'missing' })
   })
 
   it('degrades to no-baseline for a chart the base commit could not render', async () => {
@@ -290,7 +290,7 @@ describe('main', () => {
     const output = await run()
 
     expect(output.failures).toEqual([])
-    expect(output.results[0].outcome).toEqual({ status: 'no-baseline', reason: 'render-failed' })
+    expect(output.results[0]?.outcome).toEqual({ status: 'no-baseline', reason: 'render-failed' })
   })
 
   it('skips the base render entirely when no base sha is given', async () => {
@@ -306,7 +306,7 @@ describe('main', () => {
     const output = await run()
 
     expect(roots).toEqual(['.'])
-    expect(output.results[0].outcome).toEqual({ status: 'no-baseline', reason: 'missing' })
+    expect(output.results[0]?.outcome).toEqual({ status: 'no-baseline', reason: 'missing' })
   })
 
   it('fails on an unsupported source while still rendering the other applications', async () => {
