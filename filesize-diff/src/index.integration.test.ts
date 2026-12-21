@@ -343,7 +343,7 @@ describe('main function integration', () => {
 
       // Verify that the summary was called and contains the new format
       expect(core.summary.addRaw).toHaveBeenCalled()
-      const summaryCall = vi.mocked(core.summary.addRaw).mock.calls[0][0]
+      const summaryCall = vi.mocked(core.summary.addRaw).mock.calls[0]?.[0]
       // Should contain the main title
       expect(summaryCall).toContain('# 📋 File size Summary')
       // Section headed by the directory, file list folded behind its entry count

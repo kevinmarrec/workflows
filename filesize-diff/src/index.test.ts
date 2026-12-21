@@ -200,20 +200,20 @@ describe('buildRows', () => {
       { file: 'assets/chunk.js', size: 300, count: 3 },
     ], null)
 
-    expect(rows[0].label).toBe('assets/chunk.js (×3)')
-    expect(rows[0].head).toBe(300)
+    expect(rows[0]?.label).toBe('assets/chunk.js (×3)')
+    expect(rows[0]?.head).toBe(300)
   })
 
   it('leaves a single file unadorned', () => {
     expect(buildRows([
       { file: 'app.js', size: 10, count: 1 },
-    ], null)[0].label).toBe('app.js')
+    ], null)[0]?.label).toBe('app.js')
   })
 
   it('reads a baseline written before counts existed as one file per entry', () => {
     expect(buildRows([
       { file: 'app.js', size: 10 },
-    ], null)[0].label).toBe('app.js')
+    ], null)[0]?.label).toBe('app.js')
   })
 
   it('keeps a file present only in the baseline, at head size 0', () => {
