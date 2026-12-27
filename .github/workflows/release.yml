@@ -30,7 +30,7 @@ jobs:
 
     steps:
       - name: Setup Bun
-        uses: kevinmarrec/workflows/setup-bun@9a71565d757fe9f2b4db017a32882b113cbb06f2 # main
+        uses: kevinmarrec/workflows/setup-bun@25a91fb7625500bca3a6e25a53260c11840d8b2e # main
         with:
           fetch-all: true
 
